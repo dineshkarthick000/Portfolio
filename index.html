@@ -8,21 +8,57 @@
     <link rel="stylesheet" href="MyPortStyleSheet.css">
 </head>
 <body>
+    <script>
+         function toggleMenu() {
+             document.getElementById("nav-links").classList.toggle("active");
+         }
+             function sendMail() {
+        let name = document.getElementById("name").value;
+        let email = document.getElementById("email").value;
+        let subject = document.getElementById("subject").value;
+        let message = document.getElementById("message").value;
+    
+        let mailToLink = `mailto:yourmail@gmail.com
+            ?subject=${encodeURIComponent(subject)}
+            &body=${encodeURIComponent(
+                "Name: " + name + "\n" +
+                "Email: " + email + "\n\n" +
+                message
+            )}`;
+    
+        window.location.href = mailToLink;
+    }
+    </script>
+    
+
+
+    
     <!-- nav bar -->
     <nav>
-        <div class="navbar">
-             <h1>Dinesh Karthick</h1>
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#Skills">Skills</a></li>
-                <li><a href="#">Projects</a></li>
-                <li><a href="#GetInTouch">Contact</a></li>
-            </ul>
-           <a href="documents/Untitled design (1).pdf" download> <button><h3><i class="fa-solid fa-download"></i>Resume</h3></button></a>
+    <div class="navbar">
+        <h1>Dinesh Karthick</h1>
+
+        <!-- Hamburger Button -->
+        <div class="menu-btn" onclick="toggleMenu()">
+            <i class="fa-solid fa-bars"></i>
         </div>
-        
-    </nav>
+
+        <ul id="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#Skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#GetInTouch">Contact</a></li>
+        </ul>
+
+        <a href="documents/Dinesh_Karthick_Resume.pdf" download>
+            <button class="resume-btn">
+                <h3><i class="fa-solid fa-download"></i> Resume</h3>
+            </button>
+        </a>
+    </div>
+</nav>
+    
 
     <!-- nav bar end  -->
 
@@ -34,12 +70,12 @@
             <h1>Building Digital Solutions with <span><br>Code & Creativity</span></h1>
             <p>I'm Dinesh Karthick, a passionate Java Full Stack Developer <br>specialized in building clean, maintainable web applications <br> with <b>Java, Spring Boot, MySQL</b> and modern front-end <br> technologies.</p>
             <div class="myWork-inTouch">
-              <h3><a href="#">View My Project</a></h3>
-              <h3 class="secoundndbutton"><a href="#">Get in Touch</a></h3>
+              <h3><a href="#projects">View My Project</a></h3>
+              <h3 class="secoundndbutton"><a href="#GetInTouch">Get in Touch</a></h3>
             </div>
         </div>
         <div class="info_img">
-            <img src="images/myPic.jpeg" height="400" width="300" alt="image">
+            <img src="images/myPic.jpeg" height="auto" width="300" alt="image">
         </div>
     </div>
     
@@ -68,7 +104,7 @@
               </div>
             </div>
             <div class="about-img">
-              <img src="images/aboutME2.jpg" alt="">
+              <img src="images/Aboutimg.jpg" alt="image">
             </div>
         </div> 
     </div>
@@ -157,20 +193,31 @@ The project offers a responsive user interface and a structured backend for mana
     <div id="GetInTouch">
         <h1 class="underline"><b>Get In Touch</b></h1>
         <div class="All-details">
-            <div class="get-details">
-            <div class="name-mail">
-                <label class="name">Your Name</label>
-                <label for="" class="mail">Your Email</label><br>
-                <input type="text" class="name-input">
-                <input type="email" class="mail-input">
-            </div><br>
-            <label class="Subject">Subject</label><br>
-            <input type="text" class="Subject-text"><br><br>
-            <label for="">Message</label><br>
-            <textarea  id="Message-text"></textarea>
-            <button><a href="#" class="sendbut">Send Message</a></button>
-        </div>
+    <div class="get-details">
+
+        <div class="name-mail">
+            <label>Your Name</label>
+            <label class="mail">Your Email</label><br>
+
+            <input type="text" id="name" class="name-input">
+            <input type="email" id="email" class="mail-input">
+        </div><br>
+
+        <label>Subject</label><br>
+        <input type="text" id="subject" class="Subject-text"><br><br>
+
+        <label>Message</label><br>
+        <textarea id="message"></textarea><br><br>
+
+        <button type="button" onclick="sendMail()">Send Message</button>
+
+    </div>
+
+
         <div class="my-details">
+        
+        
+        
             <h3>Let's talk about your project</h3>
             <p>I'm currently available for full-time opportunities and freelance projects. Feel free to reach out if you have <br> any questions or would like to discuss potential collaboration.</p>
             <div class="my-email">
@@ -197,8 +244,8 @@ The project offers a responsive user interface and a structured backend for mana
             <div class="followings">
             <h5>Follow Me</h5>
             <div class="follow-icons">
-                <a href=""><i class="fa-brands fa-github"></i></a>
-                <a href=""><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://github.com/dineshkarthick000"><i class="fa-brands fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/dineshkarthickraju/"><i class="fa-brands fa-linkedin"></i></a>
                 <a href=""><i class="fa-brands fa-twitter"></i></a>
                 <a href=""><i class="fa-brands fa-instagram"></i></a>
             </div>
@@ -207,5 +254,7 @@ The project offers a responsive user interface and a structured backend for mana
         </div>
     </div>
     <!-- contect end -->
+     
+
 </body>
 </html>
